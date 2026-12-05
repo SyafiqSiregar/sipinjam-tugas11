@@ -52,6 +52,7 @@ export const TEAM_MEMBERS: EnrichedTeamMember[] = [
     nama: "Hafattan Delvis",
     nim: "103012400057",
     initials: "HD",
+    avatarSrc: "/team/hafattan.jpg",
     peran: "Cloud Infrastructure & Security Engineer",
     divisi: "Cloud & Security",
     kategori: "cloud",
