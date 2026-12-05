@@ -1,0 +1,306 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: 'Plus Jakarta Sans', 'Geist Variable', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-status-success: var(--status-success);
+  --color-status-success-foreground: var(--status-success-foreground);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-foreground: var(--status-warning-foreground);
+  --color-status-info: var(--status-info);
+  --color-status-info-foreground: var(--status-info-foreground);
+
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-blue-foreground: var(--tint-blue-foreground);
+  --color-tint-green: var(--tint-green);
+  --color-tint-green-foreground: var(--tint-green-foreground);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-amber-foreground: var(--tint-amber-foreground);
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-purple-foreground: var(--tint-purple-foreground);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.3);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.4);
+}
+
+:root {
+  /* Restrained institutional canvas + Tel-U Academic Navy (#1E3A5F) */
+  --background: oklch(0.984 0.004 248);
+  --foreground: oklch(0.195 0.025 252);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.195 0.025 252);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.195 0.025 252);
+
+  --primary: oklch(0.355 0.082 252);
+  --primary-foreground: oklch(0.985 0.003 248);
+  --secondary: oklch(0.948 0.012 248);
+  --secondary-foreground: oklch(0.26 0.045 252);
+
+  --muted: oklch(0.955 0.008 248);
+  --muted-foreground: oklch(0.455 0.024 252);
+  --accent: oklch(0.942 0.018 250);
+  --accent-foreground: oklch(0.24 0.055 252);
+  --destructive: oklch(0.555 0.215 25);
+
+  --border: oklch(0.895 0.012 248);
+  --input: oklch(0.885 0.014 248);
+  --ring: oklch(0.44 0.11 252);
+
+  /* Semantic state tokens (contrast >= 4.5:1) */
+  --status-success: oklch(0.945 0.045 152);
+  --status-success-foreground: oklch(0.32 0.105 152);
+  --status-warning: oklch(0.95 0.055 82);
+  --status-warning-foreground: oklch(0.37 0.105 64);
+  --status-info: oklch(0.942 0.036 250);
+  --status-info-foreground: oklch(0.33 0.11 252);
+
+  /* Soft semantic bento tile tints (light) */
+  --tint-blue: oklch(0.958 0.024 248);
+  --tint-blue-foreground: oklch(0.34 0.095 250);
+  --tint-green: oklch(0.958 0.032 152);
+  --tint-green-foreground: oklch(0.34 0.10 152);
+  --tint-amber: oklch(0.962 0.036 78);
+  --tint-amber-foreground: oklch(0.40 0.11 62);
+  --tint-purple: oklch(0.958 0.026 292);
+  --tint-purple-foreground: oklch(0.38 0.11 292);
+
+  /* Chart series */
+  --chart-1: oklch(0.355 0.082 252);
+  --chart-2: oklch(0.56 0.145 250);
+  --chart-3: oklch(0.56 0.13 158);
+  --chart-4: oklch(0.68 0.14 75);
+  --chart-5: oklch(0.58 0.18 25);
+
+  --radius: 0.625rem;
+
+  /* Cooler secondary neutral layer for navigation rail */
+  --sidebar: oklch(0.962 0.009 248);
+  --sidebar-foreground: oklch(0.22 0.03 252);
+  --sidebar-primary: oklch(0.355 0.082 252);
+  --sidebar-primary-foreground: oklch(0.985 0.003 248);
+  --sidebar-accent: oklch(0.922 0.022 250);
+  --sidebar-accent-foreground: oklch(0.23 0.06 252);
+  --sidebar-border: oklch(0.892 0.014 248);
+  --sidebar-ring: oklch(0.44 0.11 252);
+}
+
+.dark {
+  --background: oklch(0.155 0.018 252);
+  --foreground: oklch(0.955 0.008 248);
+  --card: oklch(0.20 0.022 252);
+  --card-foreground: oklch(0.955 0.008 248);
+  --popover: oklch(0.20 0.022 252);
+  --popover-foreground: oklch(0.955 0.008 248);
+
+  --primary: oklch(0.67 0.135 248);
+  --primary-foreground: oklch(0.15 0.025 252);
+  --secondary: oklch(0.265 0.028 252);
+  --secondary-foreground: oklch(0.94 0.01 248);
+
+  --muted: oklch(0.245 0.024 252);
+  --muted-foreground: oklch(0.72 0.02 248);
+  --accent: oklch(0.285 0.036 252);
+  --accent-foreground: oklch(0.955 0.008 248);
+  --destructive: oklch(0.67 0.20 24);
+
+  --border: oklch(0.30 0.024 252);
+  --input: oklch(0.31 0.026 252);
+  --ring: oklch(0.65 0.13 248);
+
+  --status-success: oklch(0.27 0.055 155);
+  --status-success-foreground: oklch(0.86 0.11 152);
+  --status-warning: oklch(0.29 0.06 74);
+  --status-warning-foreground: oklch(0.88 0.11 82);
+  --status-info: oklch(0.28 0.065 252);
+  --status-info-foreground: oklch(0.86 0.095 248);
+
+  /* Soft semantic bento tile tints (dark) */
+  --tint-blue: oklch(0.23 0.042 252);
+  --tint-blue-foreground: oklch(0.84 0.10 248);
+  --tint-green: oklch(0.23 0.044 155);
+  --tint-green-foreground: oklch(0.84 0.11 152);
+  --tint-amber: oklch(0.25 0.048 72);
+  --tint-amber-foreground: oklch(0.86 0.11 78);
+  --tint-purple: oklch(0.24 0.044 292);
+  --tint-purple-foreground: oklch(0.85 0.10 292);
+
+  --chart-1: oklch(0.67 0.135 248);
+  --chart-2: oklch(0.74 0.11 220);
+  --chart-3: oklch(0.72 0.13 158);
+  --chart-4: oklch(0.78 0.13 80);
+  --chart-5: oklch(0.68 0.18 25);
+
+  --sidebar: oklch(0.18 0.02 252);
+  --sidebar-foreground: oklch(0.94 0.01 248);
+  --sidebar-primary: oklch(0.67 0.135 248);
+  --sidebar-primary-foreground: oklch(0.15 0.025 252);
+  --sidebar-accent: oklch(0.26 0.035 252);
+  --sidebar-accent-foreground: oklch(0.96 0.008 248);
+  --sidebar-border: oklch(0.28 0.024 252);
+  --sidebar-ring: oklch(0.65 0.13 248);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    caret-color: var(--primary);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 22%, transparent);
+    color: var(--foreground);
+  }
+
+  /* Subtle themed scrollbars for operational tables & sidebars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground) 30%, transparent);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+  }
+}
+
+@keyframes campusFloat {
+  0%,
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-4px, -4px, 0);
+  }
+}
+
+@keyframes floatBadge {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-campus-float {
+  animation: campusFloat 18s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: floatBadge 4.5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.animate-slide-fade {
+  animation: slideFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
